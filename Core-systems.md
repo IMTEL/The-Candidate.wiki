@@ -7,12 +7,22 @@ The core system are as follows:
 - SpawnManager
 
 ## Extended Whisper Manager
-Extended Whisper Manager takes the use the Whisper Manager and microphone recorder by Macoron, with some additional functionality. The manager is used to start, stop and notify other components on changes to the microphone. In addition, when the transcript is finished, it will send the dialogue to the components subscribed to the components
+Extended Whisper Manager takes the use the Whisper Manager and microphone recorder by Macoron, with some additional functionality. The manager is used to start, stop and notify other components on changes to the microphone. In addition, when the transcript is finished, it will send the dialogue to the components subscribed to it.
 
-## DialogueScheduler
-Dialoguescheduler is a script designed to queue NPC dialogs. It takes in a set tuple of a NPC and dialog will be added to a queue and run trough the different dialogues with each NPC.
+One of this includes the DialogueSystem
 
 ## Dialogue System Component
-Most of the brain worked is in the dialogue system component,  
+The dialogue system is mostly composed of 2 agents with each their roles:
+- The Coordinator, a agent setup in ragdoll to choose what NPC's are allowed to speak after the user have talked. 
+- The AD summarization (Not implemented due to domain confusion with another project in autumn 
 
-TODO: Finish up the text
+The following flow happens when a user dialogue gets given:
+1. A dialogue gets sent in and a cancellation token gets given back
+2. A list of the NPC's gets sent with the prompt to the coordinator
+3. The coordinator sends a list of functions calls with the NPC that is gonna talk, the context and the direction on the dialogue.
+4. The functions gets called, and gets gate kept only allowing a new dialogue creation when another is under creation.
+5. After a dialogue is created, the dialogue are sent to the Dialogue Scheduler which takes it further and controls the playback of the dialogue.
+
+## DialogueScheduler
+Dialoguescheduler is a script designed to queue NPC dialogs. It takes in a set tuple of a NPC and dialog and adds them to a queue.
+
