@@ -17,6 +17,8 @@ These asset providers are normally wrappers around a service implementing either
 
 The core functionality of the providers are just to allow a configuration setup towards the service, with common elements. These are mostly either API keys, urls or models that they have access to. Some properties will trigger a refresh for fetching the models again, allowing the options or properties to be updated. 
 
+To create a provider you can simply right click in unity -> Create -> Services and then the correct service you are after.
+
 ## Agents
 Agents are the core feature used in this tool package as it allows the customization and calling of agents. Agents are depended upon a provider asset object that has been already configured with the correct setup towards the provider. Agents can be setup up with both a LLM and TTS asset, which can be configured using the options provided in the provider.
 
