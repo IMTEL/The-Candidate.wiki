@@ -52,7 +52,7 @@ A example can be found int the [dialogue system](https://github.com/IMTEL/The-Ca
 
 The functionality has not been fully extended to allow all types of classes, but the fundamental as float, int, bool and string are. Further implementation of types can be added within the class LLMToolParameter, that handles the conversion and permission of such attributes.
 
-We do not recommend allowing the LLM to write its own code and executing it within the program as that might be introducing bugs, and intended behavior. If you do intended to do it trough a string, do it at your own risk.
+We do not recommend allowing the LLM to write its own code and executing it within the program as that might be introducing bugs, and unintended behavior. If you do intended to do it trough a string, do it at your own risk.
 
 ## Options
 Options within this package is a class that can match by name and type, but does not check for the value. This is for 2 reasons:
