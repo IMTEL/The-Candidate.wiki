@@ -37,8 +37,8 @@ In addition, the Agents are setup with their own custom inspector allowing you t
 To allow for function calling the package allows you to describe functions as using tags within your application. The agent will be needed to be in the class that has these functions.
 
 As of writing it 23.12.2026, the following tags exists:
-- LLMToolAttribute, which you would need to describing when the function is supposed to be called and can be whitelisted to only allow a certain number of AI agents to access the tool.
-- LLMParameterAttribute, which you describe what you expect the value is supposed to represents. You do **not** need to mention the typing as this will be added within the prompt
+- LLMTool, which you would need to describing when the function is supposed to be called and can be whitelisted to only allow a certain number of AI agents to access the tool.
+- LLMParameter, which you describe what you expect the value is supposed to represents. You do **not** need to mention the typing as this will be added within the prompt
 
 A example can be found int the [dialogue system](https://github.com/IMTEL/The-Candidate/blob/main/Assets/Scripts/Systems/DialogueSystem.cs) with the following lines:
 ```C#
