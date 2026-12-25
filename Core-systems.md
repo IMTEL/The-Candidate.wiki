@@ -1,9 +1,9 @@
 Most of the components within core can be found within the Bootstrap prefab.
 
 The core system are as follows:
-- DialogueScheduler
-- DialogueSystemComponent
 - Extended Whisper Manager
+- DialogueSystemComponent
+- DialogueScheduler
 - SpawnManager
 
 ## Extended Whisper Manager
@@ -24,5 +24,11 @@ The following flow happens when a user dialogue gets given:
 5. After a dialogue is created, the dialogue are sent to the Dialogue Scheduler which takes it further and controls the playback of the dialogue.
 
 ## DialogueScheduler
-Dialoguescheduler is a script designed to queue NPC dialogs. It takes in a set tuple of a NPC and dialog and adds them to a queue.
+Dialoguescheduler is a script designed to queue NPC dialogs. It takes in a set tuple of a NPC and dialog and adds them to a queue. It uses the listener pattern to link it up with both the pause and the extended whisper manager to allow for stops in the dialogue in case of a pause or clearing the queue if the user speaks again.
+
+
+## SpawnManager
+For spawning of the NPC's, the system uses a spawn manager which stores a set of NPC prefabs they can spawn.
+These NPC's will be randomly picked up to the amount of actors specified by the user in the start scene.
+
 
